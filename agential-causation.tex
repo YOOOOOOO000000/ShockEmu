@@ -1,0 +1,681 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[british]{babel}
+\usepackage{csquotes}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+
+% Hanging-indent bibliography, typed as a plain list
+\newenvironment{references}
+  {\begin{list}{}{%
+     \setlength{\leftmargin}{1.5em}%
+     \setlength{\itemindent}{-1.5em}%
+     \setlength{\itemsep}{0.6ex}%
+     \setlength{\parsep}{0pt}}%
+   \item\relax}
+  {\end{list}}
+
+% Displayed reductionist theses
+\newenvironment{thesis}
+  {\begin{quote}\itshape}
+  {\end{quote}}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\onehalfspacing
+
+\title{\bfseries Agential Causation Cannot Be Reduced to\\ Valuational Optimism\\[0.6em]
+  \large\normalfont Sourcehood, Self-Governance, and the Limits of the Value Function}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Reductive accounts of agency hold that an agent's practical orientation is
+exhausted by a structure of valenced representations of outcomes together with its
+causal downstream --- that agency is, at bottom, a value function and its consequences.
+I argue that this is false, and that the most sophisticated attempt to sustain it fails
+in an instructive way. After regimenting the target thesis into three progressively
+stronger forms (\S2), I advance two independent arguments against it: an argument from
+the regress of valuational endorsement, which shows that no purely valuational structure
+can confer the authority that self-governance requires (\S3.3), and an argument from the
+favouring relation, which shows that acting \emph{for} a reason involves a semantic
+structure that cardinal magnitudes cannot encode (\S3.5). Michael Bratman's planning
+theory escapes the first argument, but only by locating authority in a \emph{structural}
+property of the planning system rather than in any valuational state --- which is to
+concede the pluralist thesis under a reductive description. I then discharge two debts
+the received version of this argument has never paid: I abandon the initiatory condition
+on agential causation, which is incompatible with the naturalism such accounts profess
+(\S4.1), and I address the exclusion problem by way of proportionality and
+realisation-insensitivity rather than by the customary appeal to organisational
+complexity, which merely restates Kim's target (\S4.2). Empirically, I retract the
+double-dissociation claim --- the vmPFC lesion evidence tells \emph{against} it --- and
+defend the single dissociation the argument actually needs (\S5). Valuation is necessary
+for agency and insufficient for it; the gap is filled not by more valuation but by
+structures of governance that are not valuational at all.
+\end{abstract}
+
+\section{Introduction}
+
+That agents value things, and act because they value them, is not in dispute. What is in
+dispute is whether valuing exhausts agency: whether, once we have specified an agent's
+value function over prospects and the causal machinery that translates it into behaviour,
+we have specified everything there is to specify about the agent \emph{as} an agent. Call
+the affirmative answer \textbf{valuational reductionism}. It is an attractive position. It
+is naturalistically tractable, it maps cleanly onto the formalisms of decision theory and
+reinforcement learning, and it has a distinguished philosophical pedigree running from
+Hume through Davidson (1963) to contemporary desire-based theories of motivation (Smith
+1994; Schroeder 2004).
+
+This paper argues that valuational reductionism is false. But it argues so under two
+self-imposed constraints that distinguish it from the familiar anti-reductionist
+literature. First, I will not defeat the position by choosing a weak version of it: the
+argument is aimed at the strongest reductionism actually on offer, not at the desire-only
+view that Bratman (1987) demolished four decades ago. Second, I will not purchase
+anti-reductionism with metaphysical commitments I am unwilling to defend. Many arguments
+in this vicinity smuggle in agent causation --- the doctrine that agents originate causal
+sequences not fixed by antecedent microphysical states --- while professing naturalism in
+their concluding sections. That combination is unstable, and I abandon the former to keep
+the latter.
+
+The argument proceeds as follows. \S2 regiments the key terms and distinguishes three
+reductionist theses of increasing sophistication. \S3 presents the central case:
+valuational structures cannot confer normative authority on themselves, and cannot encode
+the favouring relation that reasons-explanation requires. \S4 treats the metaphysics ---
+what sourcehood can mean for a naturalist, and how agential causation survives the
+exclusion argument. \S5 assesses the empirical evidence, conceding more to the
+reductionist than such papers usually do. \S6 states the positive pluralist account. \S7
+answers objections. \S8 draws implications, and \S9 concludes.
+
+A terminological note. I use \textbf{agential causation} throughout, and not the more
+familiar \emph{agent causation}. The similarity is unfortunate but the distinction is
+essential: agent causation, in the sense of Chisholm (1976), O'Connor (2000), and Clarke
+(2003), is the thesis that agents are substances that cause events without themselves
+being caused to do so. I hold no such view. Agential causation, as I use it, names a
+species of event causation individuated by the kind of system in which it occurs and the
+kind of explanation it supports.
+
+\section{Regimenting the Target}
+
+\subsection{Agential causation}
+
+An episode of causation is \textbf{agential} when it exhibits three features:
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Settling.} The outcome is determined at the locus of the agent's practical
+    reasoning, in the sense that the agent's deliberative states are the difference-makers
+    for what occurs. This is a claim about causal structure, not about causal origination;
+    \S4.1 makes the distinction precise and explains why the stronger condition must be
+    dropped.
+  \item \textbf{Sustaining.} The process is maintained across time against perturbation,
+    through feedback structures that correct deviation relative to a represented goal.
+  \item \textbf{Normative assessability.} The episode is a candidate for evaluation in
+    terms of reasons --- it can be done \emph{for} a reason, done \emph{well} or
+    \emph{badly} by the agent's own lights, and can ground responsibility.
+\end{itemize}
+
+The third condition is doing the most work in what follows. It is not a moralistic
+addendum but a structural requirement: a system whose behaviour cannot be assessed for
+reasons is not merely an agent we decline to praise, it is a system for which the question
+\enquote{why did you do that?} --- in Anscombe's (1957) special sense, the sense that
+expects an answer citing the agent's own grounds --- has no application.
+
+\subsection{Valuational optimism: two readings, one target}
+
+The phrase \emph{valuational optimism} admits two readings that must be kept apart, since
+running them together vitiates the argument.
+
+On the \textbf{bias reading}, valuational optimism is a first-order psychological tendency
+to overweight favourable prospects --- the optimism bias documented by Weinstein (1980)
+and Sharot (2011). This is an empirical claim about calibration. It is not a candidate
+reduction base for agency and I set it aside entirely. Nothing in this paper concerns
+whether agents are systematically optimistic.
+
+On the \textbf{structural reading}, valuational optimism names the general form of an
+agent's positive orientation toward outcomes: a function assigning cardinal magnitudes to
+represented prospects, such that the agent's practical direction is given by the shape of
+that function. This is the reading on which reduction is even a live proposal, because
+this is what decision theory formalises as a utility function and what reinforcement
+learning formalises as a value function over states (Sutton \& Barto 2018; Rangel, Camerer
+\& Montague 2008). All subsequent uses of the term take the structural reading.
+
+Let \textbf{V} denote a total valuational structure: the set of an agent's valenced
+representations of outcomes, their magnitudes, and their update dynamics.
+
+\subsection{Three reductionist theses}
+
+The reductionist claim must be staged, because its weak forms are dead and its strong
+forms are not.
+
+\begin{thesis}
+\textbf{VR1 (Humean).} Agential causation is exhausted by V together with belief states
+and their causal downstream. Actions are bodily movements caused in the right way by
+belief--desire pairs. \textup{(Davidson 1963; Smith 1994.)}
+\end{thesis}
+
+\begin{thesis}
+\textbf{VR2 (Planning).} VR1 is false: intentions are not reducible to belief--desire
+pairs, since they have distinctive roles in cross-temporal coordination, admit of
+characteristic rational demands (consistency, means--end coherence), and resist
+reconsideration. But intentions are themselves psychological states of a broadly
+valuational kind --- commitments carry motivational force --- so agency remains within the
+valuational family, broadly construed. \textup{(A natural but, I shall argue, unstable
+reading of Bratman 1987, 2007.)}
+\end{thesis}
+
+\begin{thesis}
+\textbf{VR3 (Hierarchical).} Whatever normative structure agency requires can be
+reconstructed as higher-order valuational structure: valuings of valuings, policies about
+which desires to treat as reason-giving, and so on. Authority is a matter of hierarchical
+position and internal concord. \textup{(A natural extension of Frankfurt 1971.)}
+\end{thesis}
+
+VR1 is refuted and has been since Bratman (1987); \S3.1 records this without pretending it
+is news. The paper's work is against VR2 and VR3.
+
+\section{The Central Argument}
+
+\subsection{What is already settled}
+
+Bratman's case against VR1 is decisive and I adopt it without modification. A valuational
+state, however strong, does not by itself settle what an agent will do, because it does not
+settle \emph{how}: the selection of means, the coordination of an act with the agent's
+other commitments, and the resistance to reconsideration under fluctuating motivational
+weather are all functions that a magnitude over outcomes cannot discharge. Intentions are
+conduct-controlling in a way desires are not; they are inputs to further reasoning rather
+than merely competitors within it. An agent with a strong preference for a distant outcome
+and no capacity for plan-formation is not an agent with weak agency but an agent whose
+behaviour under temporal extension is unintelligible.
+
+The received version of this argument stops here and declares victory over reductionism.
+That is an error, and identifying it is the pivot of this paper. Bratman himself is not an
+anti-reductionist about the mental. Intentions, on his view, are psychological states with
+functional roles; nothing in the planning theory posits a component outside the natural
+order or outside the agent's psychology. So an opponent may accept every word of \S3.1 and
+hold VR2. The argument must go further.
+
+\subsection{The demand that generates the problem}
+
+Consider an agent who comes to regard one of her own valuations as one she ought not to act
+on --- not because a stronger competing valuation has arisen, but because she judges the
+valuation itself to be defective. The addict who values the drug and judges that valuing to
+be no reason at all; the person raised in a partial morality who comes to see her preference
+for her own group as unjustified; the researcher who notices that her attachment to a
+hypothesis is tracking sunk cost rather than evidence. In each case the agent does not
+merely have a competing desire. She stands in a \emph{critical} relation to a desire she
+has.
+
+This capacity is not marginal. It is the capacity on which responsibility is standardly
+grounded (Watson 1975; Fischer \& Ravizza 1998; Wolf 1990), and it is a component of the
+normative assessability condition in \S2.1. A reduction of agency to V must therefore
+account for it.
+
+\subsection{The regress of valuational endorsement}
+
+VR3 offers the natural reductionist account: critical distance is higher-order valuation.
+The agent values not-valuing the drug; that second-order state is authoritative over the
+first; agency is the hierarchy.
+
+The argument against this is Watson's (1975), which I restate in the present terms because
+it is more general than its usual employment against Frankfurt suggests.
+
+\begin{description}[leftmargin=0em,style=unboxed,itemsep=0.6ex]
+  \item[P1.] If VR3 is true, the authority of a valuation $v_2$ over a valuation $v_1$ is
+    constituted by facts about V --- specifically, by $v_2$'s hierarchical position and its
+    relations to other elements of V.
+  \item[P2.] Hierarchical position is not authority-conferring. A second-order desire is,
+    considered as a psychological item, another desire. Its being \emph{about} a first-order
+    desire is a fact about its content, not about its normative standing. If a first-order
+    desire has no authority in virtue of being a desire, a desire about it inherits none in
+    virtue of being about it.
+  \item[P3.] Therefore the reductionist must locate authority elsewhere within V: either at
+    a further level ($v_3$ endorsing $v_2$), or in some relational property of V such as
+    concord, absence of conflict, or stability.
+  \item[P4.] The further-level option regresses. Either the hierarchy is infinite, which no
+    finite agent instantiates, or it terminates at some level $v_n$ whose authority is
+    unexplained. A terminus whose authority is unexplained is a terminus at which authority
+    is arbitrary --- and arbitrary authority is not authority, since the agent's standing to
+    be assessed for acting on $v_n$ is precisely what was to be accounted for.
+  \item[P5.] The relational option --- concord, stability, absence of internal conflict ---
+    is not a valuational property. It is a \emph{structural} property of the ensemble. To
+    appeal to it is to say that what makes a valuation authoritative is not its valuational
+    character but the organisation in which it sits.
+  \item[C.] Either VR3 fails (P4) or it succeeds by appeal to non-valuational structure
+    (P5), which is the pluralist thesis.
+\end{description}
+
+The disjunctive conclusion is deliberate and is, I think, the correct result.
+Anti-reductionist arguments in this area typically overclaim by presenting the reductionist
+as simply refuted. What P5 shows is subtler and more useful: the best reductionist reply is
+available, it works, and it works by conceding the point at issue.
+
+\subsection{Bratman's reply, and why it concedes}
+
+Bratman (2007) has the strongest available response, and it is precisely the P5 option
+developed with care. On his account, a self-governing policy counts as the agent's own not
+because it is endorsed from above but because of its functional role: its position in the
+cross-temporal organisation of the agent's planning, its coordinating function, and the
+absence of a further standpoint from which the agent is dissatisfied with it. Authority is
+grounded in structure, not in altitude.
+
+I accept that this answers the regress. It does not, however, save VR2 or VR3. Notice what
+is doing the authority-conferring work: cross-temporal coordination, non-conflictedness,
+functional centrality in the planning system. None of these is a valuation. They are
+properties of the \emph{architecture} within which valuations sit. An agent's value function
+does not encode its own coordinating role; that role is a fact about the system's
+organisation, visible only from a description of the system that quantifies over more than
+the value function's arguments and outputs.
+
+The consequence is that Bratman's planning theory is a pluralist theory. It holds that
+agency requires valuational states \emph{and} a planning architecture, where the
+architecture makes an ineliminable contribution to the normative facts about the agent. That
+it is framed as a naturalistic psychology, and that its components are all mental states,
+does not make it a valuational reduction. Reduction is a claim about which properties are
+basic, not about which vocabulary is respectable.
+
+I take this to be the paper's principal contribution: not the defeat of the sophisticated
+reductionist, but the demonstration that the sophisticated reductionist is not one.
+
+\subsection{The argument from the favouring relation}
+
+A second argument runs independently of the first and does not depend on cases of value
+revision.
+
+When an agent acts for a reason, the reason is a consideration that \emph{counts in favour}
+of the action (Scanlon 1998; Dancy 2000). The relation is not exhausted by a magnitude.
+Consider two agents who assign identical value to attending a meeting. The first attends
+because she promised; the second attends because she expects to enjoy it. Their value
+functions over outcomes may be indistinguishable. Their actions are not: they are done for
+different reasons, are differently vulnerable to defeat (the promise-keeper's reason survives
+the discovery that the meeting will be dull; the other's does not), and are differently
+assessable.
+
+The reductionist has a reply: the difference is in the \emph{inputs} to the value function
+--- the promise and the anticipated enjoyment are different states of the world, and the
+agents' functions have different arguments. This is right as far as it goes, and it handles
+the counterfactual asymmetry. But it does not handle the explanatory structure. To act for a
+reason is for the agent's own representation of the consideration \emph{as} favouring to
+figure in the aetiology of the action (Anscombe 1957; Setiya 2007). The agent who assigns
+high value to keeping promises without any grasp of promising as reason-giving --- who is,
+so to speak, a promise-keeping thermostat --- does not act for the reason that she promised,
+though her behaviour and her value function may be indiscernible from one who does.
+
+What the value function cannot encode is the \emph{because}. Magnitudes have no internal
+structure of justification; the favouring relation is a relation between contents. A system
+can be arbitrarily sophisticated in its valuational dynamics and still lack any
+representation of one of its states as \emph{supporting} another. This is the same lacuna
+that Velleman (1992) identifies from a different direction, and it is why the addition of
+further valuational machinery cannot close it.
+
+\subsection{What survives}
+
+Note what these arguments do \emph{not} establish. They do not show that valuation is
+dispensable, unimportant, or metaphysically second-rate; \S5.1 argues that it is necessary.
+They do not show that agency requires anything supernatural. They show that the property
+that makes a system assessable for reasons is not a valuational property, and that the
+structures which confer it --- planning architecture, representation of favouring relations
+--- are of a different kind.
+
+\section{Metaphysics}
+
+\subsection{Sourcehood without origination}
+
+Accounts of this shape commonly define agential causation as \emph{initiatory} in a strong
+sense: the agent originates causal sequences \enquote{not wholly reducible to antecedent
+microphysical events.} This must be abandoned.
+
+The condition denies the causal closure of the physical, or else it is empty. If every
+physical event has a sufficient physical cause, then the microphysical antecedents of a
+bodily movement fix that movement, and no agent-level state originates anything the
+antecedents did not already fix. A theory that asserts the initiatory condition and then
+declares itself \enquote{compatible with naturalism} and \enquote{not dualistic} has
+asserted and denied closure within the same paper. This is the most common structural
+failure in the literature, and it is fatal wherever it occurs.
+
+Two honourable options exist. One may deny closure and defend agent causation properly, as
+O'Connor (2000) and Clarke (2003) do, or defend the weaker but still anti-closure claim that
+agency requires a form of settling incompatible with determinism, as Steward (2012) does.
+These are serious positions with serious costs, and a paper that takes them must argue for
+them at length rather than assume them in a definition.
+
+I take the other option. \textbf{Sourcehood is reconstrued as a claim about
+difference-making structure rather than origination.} An agent is the source of an action
+when the action's occurrence depends counterfactually on the agent's deliberative states in
+a way that is stable across the range of ways those states might have been physically
+realised, and when the causal pathway from deliberation to movement is of the
+reasons-responsive kind (Fischer \& Ravizza 1998). Nothing here requires that microphysics
+leave the outcome open. What it requires is that the agent-level description locate the
+difference-maker --- a claim \S4.2 must now defend.
+
+\subsection{Exclusion, proportionality, and realisation-insensitivity}
+
+Kim's exclusion argument (1998, 2005) presses: if agent-level state $M$ supervenes on
+physical state $P$, and $P$ suffices for the physical realiser $P^{*}$ of the effect, then
+$M$'s claim to cause $M^{*}$ is pre-empted. $P$ has already done the work.
+
+The customary reply --- that causal efficacy is located \enquote{at the level of organised
+systems whose capacities are not reducible to single internal states} --- is not a reply. It
+restates the position Kim attacks. Kim's argument was never that mental properties reduce to
+\emph{one} physical state; it is that supervenient properties do no causal work not already
+done by their base, however complex that base and however multiply realised the property.
+Organisational complexity and multiple realisability are the premises of the problem, not its
+solution.
+
+The reply I take to be adequate turns on proportionality. Yablo (1992) observes that causes
+must be proportional to their effects: neither more specific than the effect requires nor
+less. List \& Menzies (2009), developing this within a difference-making framework, show that
+the exclusion principle fails where the higher-level property is
+\emph{realisation-insensitive} and its base is realisation-specific. If the effect would have
+occurred under $M$ whichever of $M$'s realisers obtained, but would not have occurred under
+some alternatives to $P$, then $M$ is the difference-maker and $P$ is not: it is $P$, not
+$M$, that is excluded, since $P$ carries specificity irrelevant to the effect.
+
+Agent-level deliberative states are paradigmatically realisation-insensitive in this respect.
+That an agent decided to keep her promise explains her arrival at the meeting across the
+enormous space of neural configurations that could have realised the decision; the particular
+configuration that in fact realised it explains nothing about the arrival that the decision
+does not already explain, and carries a great deal of information irrelevant to it.
+
+Three honest costs. First, this presupposes a difference-making or interventionist account of
+causation (Woodward 2003); on a production-based account the reply is unavailable, and the
+debate relocates to the theory of causation. Second, proportionality is contested as a
+constraint on causal claims, and there are cases where more specific causes seem preferable.
+Third --- and this matters most here --- \textbf{the reply defends the agent level, not
+pluralism at that level.} It secures the causal efficacy of valuational states just as much as
+that of planning structures. The exclusion argument is a threat to the level, and its answer
+is a defence of the level; the case against reductionism must be made at the level, which is
+where \S3 makes it. Conflating these two disputes is a further common failing, and the present
+paper's argument is designed so that neither section depends on the other.
+
+\section{Empirical Assessment}
+
+\subsection{Valuation is necessary: the lesion evidence, conceded}
+
+Arguments of this type frequently claim a \textbf{double dissociation} between valuation and
+control --- impairment of valuation without loss of goal-directed action, and the converse.
+The first half of the claim should be retracted. It is not supported and the best-known
+evidence runs the other way.
+
+Patients with ventromedial prefrontal damage --- the population studied by Bechara, Damasio,
+Damasio \& Anderson (1994), of which patient EVR (Eslinger \& Damasio 1985) and the historical
+case of Phineas Gage are the canonical instances --- show preserved intelligence, preserved
+means--end reasoning, and preserved declarative knowledge of social norms, alongside
+\emph{severely degraded} practical agency. They make catastrophic personal decisions, fail to
+sustain employment and relationships, and perform poorly on the Iowa Gambling Task despite
+being able to state the correct strategy. This is not intact agency with impaired valuation.
+It is impaired agency consequent on impaired valuation, and it is strong evidence that
+valuational capacity is \emph{necessary} for agential causation.
+
+I therefore affirm without qualification: \textbf{valuation is necessary and insufficient.}
+The original formulation of this argument asserted necessity in its abstract and denied it in
+its empirical section --- a contradiction that mattered, since the concessive framing collapses
+if akrasia and duty-driven action show valuation dispensable. \S5.3 explains why they do not.
+
+\subsection{Valuation is insufficient: the single dissociation}
+
+The evidence the argument requires is the converse case: preserved valuation with degraded
+agential control. Here the record is better.
+
+\textbf{Utilization behaviour} (Lhermitte 1983; Lhermitte, Pillon \& Serdaru 1986) is the
+cleanest case. Patients with frontal lesions, presented with an object, will seize and use it
+--- donning spectacles, pouring water, brushing teeth --- in the absence of any goal to which
+the action contributes, and will do so repeatedly and on request-independent presentation.
+Valuational representation of the outcome is not the issue; the patients do not want clean
+teeth. What is lost is the arbitration that determines whether an available action is one to
+perform, which is a control function, not a valuation.
+
+\textbf{Habit--goal arbitration} provides converging evidence from intact subjects. Model-free
+and model-based control systems can be dissociated behaviourally and neurally (Daw, Niv \&
+Dayan 2005; Dolan \& Dayan 2013), and outcome devaluation paradigms show that overtrained
+behaviour persists after the outcome is rendered valueless. The persistence is precisely a case
+of behaviour running on independently of current valuation --- insufficiency demonstrated in the
+normal case rather than the lesioned one.
+
+This is a \textbf{single dissociation}, and I claim no more. Single dissociations support
+insufficiency, which is all the argument needs, and they do so without the inferential overreach
+that the double-dissociation claim would require.
+
+\subsection{Akrasia: an argument returned to the opponent}
+
+Akrasia is standardly recruited to show that valuation is insufficient. It should not be. On the
+most defensible account, the akratic agent acts on her strongest motivating valuation against her
+better \emph{judgement} --- which is a dissociation between judgement and desire, both of which
+the reductionist may have. Indeed Arpaly (2003) argues that akratic action can be the more
+rational course, when the agent's desires track evidence her explicit judgement has not yet
+absorbed. A phenomenon that the opponent can absorb, and can arguably explain better than I can,
+is not an argument; presenting it as one is a mark of a survey rather than a case.
+
+I therefore drop it, and note the corollary: the fact that akrasia is \emph{this} easy for the
+reductionist is itself evidence for the paper's diagnosis. The reductionist's real difficulty is
+not in explaining conflict among valuations. It is in explaining the standpoint from which an
+agent assesses her valuations at all --- which is \S3.3, not \S5.
+
+\section{The Pluralist Account}
+
+Agential causation, on the account defended here, is the joint upshot of four components, of
+which the first is necessary and none is sufficient:
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Valuational structure.} Representations of outcomes with magnitude and valence,
+    together with their update dynamics. Necessary for practical direction; \S5.1.
+  \item \textbf{Planning architecture.} Structures of intention, commitment, and cross-temporal
+    coordination, with their own rational demands. Irreducible to (1) by \S3.1; and, per \S3.4,
+    the locus of the authority relations that self-governance requires.
+  \item \textbf{Control and implementation.} Arbitration among available actions, executive
+    gating, motor realisation, feedback correction. Dissociable from (1) by \S5.2.
+  \item \textbf{Representation of the favouring relation.} The capacity to represent a
+    consideration \emph{as} counting in favour of an action, and so to act for a reason rather
+    than merely in accordance with a valuation. Irreducible to (1) by \S3.5.
+\end{enumerate}
+
+Two claims about the relations among these. First, the irreducibility claims are \emph{specific}:
+each is established by a distinct argument, and the failure of any one leaves the others standing.
+Second, the account is not a list. Components (2) and (4) are what make (1) and (3) into an
+agent's doings rather than a system's outputs, and the normative facts about the agent supervene
+on the organisation of all four rather than on any severally.
+
+This is naturalism. Every component is physically instantiated, empirically investigable, and
+continuous with the sciences of mind. The claim is not that agency requires an extra ingredient
+beyond nature; it is that within nature, the property of being assessable for reasons is not a
+valuational property.
+
+\section{Objections}
+
+\subsection{Parsimony}
+
+\emph{Reduction is simpler; simplicity is a theoretical virtue.}
+
+Parsimony adjudicates between theories that account equally well for the phenomena. Where a
+simpler theory omits phenomena, the comparison does not arise. The relevant question is whether
+\S3.3 and \S3.5 identify real phenomena, and the reply must engage them rather than the count of
+posited components. I add that the pluralism defended here posits four components with independent
+empirical warrant, not an open-ended list --- the standing objection to which is that it might
+have been three, and the honest answer is that further consolidation is possible and would be an
+improvement.
+
+\subsection{Governance is just a higher-order value function}
+
+\emph{The planning architecture and the favouring-relation capacity can be modelled valuationally:
+meta-level value functions over policies, or preferences over preference orderings.}
+
+Two replies. First, this is precisely VR3, and the regress of \S3.3 applies without modification:
+a preference over preference orderings is another preference, and its authority over the orderings
+it ranks is not conferred by its being about them. Second, the reply misdescribes the formal
+situation. Hierarchical reinforcement learning does model meta-level control, but the arbitration
+in such architectures is not itself a valuation --- it is a structural policy over the deployment
+of valuational subsystems, which is to say it is component (2) implemented in valuational
+vocabulary. That a structure can be \emph{implemented} using valuational primitives no more makes
+it a valuation than the implementation of a sorting algorithm in silicon makes it a semiconductor.
+
+\subsection{Naturalism}
+
+\emph{The irreducibility claims covertly require something non-physical.}
+
+They do not, and \S4.1 removes the standing basis for the suspicion by abandoning the initiatory
+condition. The irreducibility at issue is between \emph{levels of description} within a physically
+realised system, of the kind familiar from the relation between computational and implementational
+descriptions. \S4.2 does the work of showing that such descriptions can be causally serious, and
+does so at a stated cost.
+
+\subsection{Circularity}
+
+\emph{The account defines agency partly by normative assessability and then argues that valuation
+cannot supply normative assessability. The conclusion is built into the definition.}
+
+This is the sharpest objection, and I concede part of it. If the reductionist rejects the third
+condition in \S2.1 --- if she holds that there is no such thing as being assessable for reasons
+over and above being disposed to behave in certain ways --- then \S3 does not touch her. The
+disagreement is then not about whether valuation suffices for agency but about what agency is, and
+it must be fought out on eliminativist grounds rather than here. What I claim is narrower:
+\emph{given} that we want an account of the phenomenon that responsibility practices,
+reasons-explanation, and the first-personal deliberative standpoint are directed at, valuational
+structure does not supply it. Against a party who wants no such account, this paper offers no
+argument, and it should not pretend to.
+
+\section{Implications}
+
+\textbf{Philosophy of action.} The line between reductive and non-reductive accounts should be
+redrawn. It does not fall between naturalists and their opponents, nor between those who accept
+and reject mental causation. It falls between accounts on which normative authority is a
+valuational property and accounts on which it is structural --- and by that criterion, several
+theories filed as reductive belong on the other side.
+
+\textbf{Cognitive science and AI.} A system optimising a value function, however sophisticated its
+representation of prospects and however well-calibrated its updates, does not thereby acquire the
+capacity to stand in a critical relation to its own objective. This is a design claim with
+practical weight: architectures that implement all revision as further optimisation inherit the
+regress of \S3.3 in engineering form, and the arbitration structures they require are not
+obtainable by scaling the value function. Whether such structures can be built is an open
+question; whether they are the same \emph{kind} of thing as a value function is not.
+
+\textbf{Ethics.} Responsibility attaches to the capacity for reasons-responsive self-governance
+rather than to the possession of valuations. This preserves the standard verdicts in the hard
+cases --- the addict, the manipulated agent, the agent in the grip of a compulsion --- which turn
+on the relation between the agent and her valuations rather than on the valuations themselves.
+
+\section{Conclusion}
+
+Valuational structure is necessary for agency. It is not sufficient, and what fills the gap is not
+more of it. Two arguments establish this: valuational hierarchies cannot confer authority on
+themselves without regress, and value magnitudes cannot encode the favouring relation that acting
+for a reason requires. The strongest reductionist reply, Bratman's, escapes the first argument by
+grounding authority in the structure of the planning system rather than in any valuation --- which
+is to say that the strongest reductionism available is a pluralism that has not recognised itself.
+
+Two commitments have been surrendered along the way, and their surrender is part of the result.
+Agential causation is not initiatory in the sense that would require the falsity of causal closure;
+sourcehood must be reconstrued as difference-making within a reasons-responsive pathway, or else
+abandoned to the agent-causal theorists who are prepared to pay for it. And the exclusion problem
+is not answered by appeal to organisational complexity, which is the premise of the problem; it is
+answered, if at all, by proportionality and realisation-insensitivity, at the cost of a commitment
+in the theory of causation and with no differential benefit to pluralism over reduction.
+
+What remains is a thesis of modest scope and, I hope, secure footing: within a wholly natural
+world, the property in virtue of which a system is answerable for what it does is not a property of
+its value function.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{references}
+Anscombe, G. E. M. (1957). \emph{Intention}. Oxford: Blackwell.
+
+Arpaly, N. (2003). \emph{Unprincipled Virtue: An Inquiry into Moral Agency}. Oxford: Oxford
+University Press.
+
+Bechara, A., Damasio, A. R., Damasio, H., \& Anderson, S. W. (1994). Insensitivity to future
+consequences following damage to human prefrontal cortex. \emph{Cognition}, 50(1--3), 7--15.
+
+Bratman, M. E. (1987). \emph{Intention, Plans, and Practical Reason}. Cambridge, MA: Harvard
+University Press.
+
+Bratman, M. E. (2007). \emph{Structures of Agency: Essays}. Oxford: Oxford University Press.
+
+Chisholm, R. M. (1976). \emph{Person and Object: A Metaphysical Study}. La Salle, IL: Open Court.
+
+Clarke, R. (2003). \emph{Libertarian Accounts of Free Will}. Oxford: Oxford University Press.
+
+Dancy, J. (2000). \emph{Practical Reality}. Oxford: Oxford University Press.
+
+Davidson, D. (1963). Actions, reasons, and causes. \emph{Journal of Philosophy}, 60(23), 685--700.
+
+Daw, N. D., Niv, Y., \& Dayan, P. (2005). Uncertainty-based competition between prefrontal and
+dorsolateral striatal systems for behavioral control. \emph{Nature Neuroscience}, 8(12),
+1704--1711.
+
+Dolan, R. J., \& Dayan, P. (2013). Goals and habits in the brain. \emph{Neuron}, 80(2), 312--325.
+
+Eslinger, P. J., \& Damasio, A. R. (1985). Severe disturbance of higher cognition after bilateral
+frontal lobe ablation: Patient EVR. \emph{Neurology}, 35(12), 1731--1741.
+
+Fischer, J. M., \& Ravizza, M. (1998). \emph{Responsibility and Control: A Theory of Moral
+Responsibility}. Cambridge: Cambridge University Press.
+
+Frankfurt, H. G. (1971). Freedom of the will and the concept of a person. \emph{Journal of
+Philosophy}, 68(1), 5--20.
+
+Kim, J. (1998). \emph{Mind in a Physical World}. Cambridge, MA: MIT Press.
+
+Kim, J. (2005). \emph{Physicalism, or Something Near Enough}. Princeton: Princeton University
+Press.
+
+Lhermitte, F. (1983). `Utilization behaviour' and its relation to lesions of the frontal lobes.
+\emph{Brain}, 106(2), 237--255.
+
+Lhermitte, F., Pillon, B., \& Serdaru, M. (1986). Human autonomy and the frontal lobes. Part I:
+Imitation and utilization behavior. \emph{Annals of Neurology}, 19(4), 326--334.
+
+List, C., \& Menzies, P. (2009). Nonreductive physicalism and the limits of the exclusion
+principle. \emph{Journal of Philosophy}, 106(9), 475--502.
+
+O'Connor, T. (2000). \emph{Persons and Causes: The Metaphysics of Free Will}. Oxford: Oxford
+University Press.
+
+Rangel, A., Camerer, C., \& Montague, P. R. (2008). A framework for studying the neurobiology of
+value-based decision making. \emph{Nature Reviews Neuroscience}, 9(7), 545--556.
+
+Scanlon, T. M. (1998). \emph{What We Owe to Each Other}. Cambridge, MA: Harvard University Press.
+
+Schroeder, T. (2004). \emph{Three Faces of Desire}. Oxford: Oxford University Press.
+
+Setiya, K. (2007). \emph{Reasons without Rationalism}. Princeton: Princeton University Press.
+
+Sharot, T. (2011). \emph{The Optimism Bias: A Tour of the Irrationally Positive Brain}. New York:
+Pantheon.
+
+Smith, M. (1994). \emph{The Moral Problem}. Oxford: Blackwell.
+
+Steward, H. (2012). \emph{A Metaphysics for Freedom}. Oxford: Oxford University Press.
+
+Sutton, R. S., \& Barto, A. G. (2018). \emph{Reinforcement Learning: An Introduction} (2nd ed.).
+Cambridge, MA: MIT Press.
+
+Velleman, J. D. (1992). What happens when someone acts? \emph{Mind}, 101(403), 461--481.
+
+Watson, G. (1975). Free agency. \emph{Journal of Philosophy}, 72(8), 205--220.
+
+Weinstein, N. D. (1980). Unrealistic optimism about future life events. \emph{Journal of
+Personality and Social Psychology}, 39(5), 806--820.
+
+Wolf, S. (1990). \emph{Freedom Within Reason}. Oxford: Oxford University Press.
+
+Woodward, J. (2003). \emph{Making Things Happen: A Theory of Causal Explanation}. Oxford: Oxford
+University Press.
+
+Yablo, S. (1992). Mental causation. \emph{Philosophical Review}, 101(2), 245--280.
+\end{references}
+
+\end{document}
